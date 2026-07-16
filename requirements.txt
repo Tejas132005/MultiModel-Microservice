@@ -1,0 +1,48 @@
+# =============================================================================
+# RAG Microservice Platform — Dependencies
+# =============================================================================
+
+# --- Web Framework ---
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+
+# --- LangChain & LangGraph ---
+langchain==0.3.7
+langchain-core==0.3.15
+langchain-community==0.3.7
+langchain-groq==0.2.1
+langchain-text-splitters==0.3.2
+langgraph==0.2.53
+
+# --- Vector Database ---
+chromadb==0.5.15
+
+# --- Database ---
+sqlalchemy==2.0.35
+aiosqlite==0.20.0
+
+# --- Embeddings & ML ---
+sentence-transformers==3.2.1
+transformers==4.46.2
+torch>=2.0.0
+
+# --- PDF Processing ---
+PyPDF2==3.0.1
+pymupdf==1.24.11
+
+# --- Reranking ---
+# (uses sentence-transformers CrossEncoder)
+
+# --- Data Validation ---
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# --- HTTP Client (inter-service calls) ---
+httpx==0.27.2
+
+# --- Environment ---
+python-dotenv==1.0.1
+
+# --- Logging ---
+loguru

@@ -1,0 +1,47 @@
+/* Media queries for responsive design */
+
+@media (max-width: 991px) {
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    #btn-clear {
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+
+    .d-flex.justify-content-between.align-items-center.mb-4 {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .model-card {
+        margin-bottom: 1rem;
+    }
+    
+    .upload-drop-zone {
+        padding: 2rem !important;
+    }
+
+    .answer-container {
+        padding: 1.5rem !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    h5 {
+        font-size: 1.1rem;
+    }
+}

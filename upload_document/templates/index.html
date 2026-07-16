@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Document & Ask Questions (RAG)</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        .section { margin-bottom: 30px; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        input[type="text"], input[type="file"] { padding: 8px; margin-right: 10px; }
+        button { padding: 8px 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Document RAG System</h1>
+    
+    <div class="section" id="upload-section">
+        <h2>1. Upload Document</h2>
+        <input type="file" id="fileInput" />
+        <button onclick="uploadFile()">Upload</button>
+        <p id="upload-status"></p>
+    </div>
+
+    <div class="section" id="ask-section" style="display:none;">
+        <h2>2. Ask a Question</h2>
+        <p>Current Document: <strong id="current-file"></strong></p>
+        <input type="text" id="questionInput" placeholder="Enter your question here..." style="width: 70%;"/>
+        <button onclick="askQuestion()">Ask</button>
+        <div style="margin-top: 15px;">
+            <strong>Answer:</strong>
+            <p id="answer-box" style="white-space: pre-wrap; background: #f9f9f9; padding: 10px; border-radius: 4px;"></p>
+        </div>
+    </div>
+
+    <script>
+        let uploadedFilename = "";
+
+        async function uploadFile() {
+            const fileInput = document.getElementById('fileInput');
+            if (fileInput.files.length === 0) {
+                alert("Please select a file first.");
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            const status = document.getElementById('upload-status');
+            status.innerText = "Uploading...";
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    status.innerText = "Upload successful!";
+                    uploadedFilename = data.filename;
+                    
+                    document.getElementById('current-file').innerText = uploadedFilename;
+                    document.getElementById('ask-section').style.display = "block";
+                } else {
+                    status.innerText = "Upload failed: " + data.detail;
+                }
+            } catch (error) {
+                status.innerText = "Error during upload: " + error.message;
+            }
+        }
+
+        async function askQuestion() {
+            const questionInput = document.getElementById('questionInput').value;
+            if (!questionInput) {
+                alert("Please enter a question.");
+                return;
+            }
+
+            const answerBox = document.getElementById('answer-box');
+            answerBox.innerText = "Thinking...";
+
+            const formData = new FormData();
+            formData.append("question", questionInput);
+            formData.append("filename", uploadedFilename);
+
+            try {
+                const response = await fetch('http://localhost:8001/api/ask', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    answerBox.innerText = data.answer;
+                } else {
+                    answerBox.innerText = "Error: " + data.detail;
+                }
+            } catch (error) {
+                answerBox.innerText = "Error: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

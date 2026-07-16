@@ -1,0 +1,47 @@
+/* Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Slide Down Animation for Logs */
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.log-entry {
+    animation: slideDown 0.3s ease-out forwards;
+}
+
+/* Pulse animation for active elements */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+    70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+}
+
+.pulse-active {
+    animation: pulse 2s infinite;
+}
+
+/* Spinner styling */
+.spinner-border {
+    width: 2rem;
+    height: 2rem;
+    border-width: 0.2em;
+}
+
+/* Transition for theme switching */
+* {
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Exclude transitions from elements that shouldn't animate layout */
+.progress-bar, .spinner-border {
+    transition: none !important;
+}
